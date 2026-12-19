@@ -411,8 +411,6 @@ def build_pages():
   <h2>Sachspenden</h2>
   <div class="prose">
     <p>Für die tägliche Versorgung brauchen wir Futter, Gemüse und Kräuter, Äste (zum Beispiel Haselnuss oder Apfelbaum) sowie Reinigungs-, Wasch- und Hygienematerial. Auch Handschuhe, Küchenrolle, Küchenschwämme und Händedesinfektion nehmen wir gern an.</p>
-    <h3>In Berlin abgeben</h3>
-    <p>Gemüse, Kräuter, Futter und Äste kannst du in unser Spendenkörbchen in der Rummelsburger Str. 61, 10315 Berlin legen. Wenn du unsicher bist oder frische Lebensmittel abgeben möchtest, {mail('schreib uns vorher', 'Sachspende')}.</p>
     <h3>Wunschlisten und weitere Hilfe</h3>
     <ul>
       <li>{a(WISH_RABBITS, 'Amazon-Wunschliste für Kaninchen')}</li>
