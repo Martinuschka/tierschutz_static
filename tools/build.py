@@ -41,12 +41,6 @@ NAV = [
     ("Vermittlungsablauf", "vermittlungsablauf/", None),
     ("Helfen & Spenden", None, [
         ("Mitmachen", "mitmachen/"),
-        ("Geld spenden", "geld-spenden/"),
-        ("Sachspenden", "sachspenden/"),
-        ("Ehrenamtlich helfen", "ehrenamtlich-helfen/"),
-        ("Pflegestelle werden", "pflegestelle/"),
-        ("Patenschaften", "patenschaften/"),
-        ("Namenspate werden", "namenspaten-gesucht-tierschutz-im-kiez/"),
         ("Kooperation", "kooperation/"),
     ]),
     ("Über uns", None, [
@@ -96,6 +90,7 @@ def pdf_href(rel_path, local_name):
 
 
 def nav_html(slug):
+    slug = slug.strip("/")
     items = []
     for label, href, sub in NAV:
         if sub is None:
@@ -148,7 +143,7 @@ def layout(slug, title, desc, body, og_img="logo-512.png", head_class=""):
       <ul>
 {nav_html(slug)}
       </ul>
-      <a class="btn btn-butter" href="@@/geld-spenden/">Spenden</a>
+      <a class="btn btn-butter" href="@@/mitmachen/#geld-spenden">Spenden</a>
     </nav>
   </div>
 </header>
@@ -219,7 +214,7 @@ def page_head(title, lead, art=None, crumb=None):
       <h1>{title}</h1>
       <p class="lead">{lead}</p>
     </div>
-    {art_html}
+{art_html}
   </div>
 </section>"""
 
@@ -260,39 +255,6 @@ def contact_cta(text="Schreib uns", subject=None):
 
 # ---------------------------------------------------------------- Startseite
 def build_home():
-    faq = "".join([
-        faq_item("Braucht ihr auch Sachspenden?",
-                 "<p>Das Projekt finanziert sich ausschließlich durch Spenden und freut sich sehr über deine Unterstützung! "
-                 "Für die tägliche Versorgung der Tiere brauchen wir neben Futter auch u.a. Reinigungsmittel, Waschmittel und "
-                 "Hygienematerial. Welche Dinge in den Projekten besonders gebraucht werden, haben wir für dich in der "
-                 f"{a(WISH_BIRDS, 'Amazon-Wunschliste')} zusammengefasst. Herzlichen Dank für deine Hilfe!</p>"),
-        faq_item("Kann ich aktiv mithelfen und wenn ja, was fällt an?",
-                 f"<p>Um bei uns mitzuhelfen, meldest du dich am besten per E-Mail: {mail('Schreib uns', 'Ehrenamtlich helfen')}. "
-                 "Im Allgemeinen fällt beispielsweise die Betreuung vor Ort, die Versorgung sowie Instandhaltung durch Reinigung "
-                 "und Desinfektion an. Natürlich müssen wir auch mit den Tieren zum Tierarzt, sodass auch Tierarztbesuche anstehen. "
-                 "Darüber können wir uns individuell mit dir unterhalten.</p>"),
-        faq_item("Kann ich mit kleinen Spenden wie 1 € helfen?",
-                 "<p>Klar! Du kannst 1 € pro Monat, aber auch 5 € oder einen anderen Betrag spenden. Unseren Tieren kommt das zugute, "
-                 "denn wir können davon die Kosten der Grundversorgung wie Futter und lebensnotwendige Arztbesuche stemmen.</p>"
-                 f"<p>{a(BETTERPLACE, 'Jetzt spenden bei betterplace.org', 'btn btn-primary')}</p>"),
-        faq_item("Wie kann ich unterstützen außer durch Spenden?",
-                 "<p>Wir brauchen beispielsweise immer wieder verschiedenste Äste für die Vogelvoliere, aber auch Gemüse und/oder "
-                 "Kräuter können wir unseren Tieren geben. Wenn du etwas übrig hast, dann sag uns gern Bescheid. Wir und unsere Tiere "
-                 f"freuen uns riesig über deine Nachricht! {mail('Schreib uns', 'Sachspende / Äste / Gemüse')}</p>"),
-        faq_item("Kann man mit euch zusammenarbeiten?",
-                 "<p>Wir arbeiten mit öffentlichen und/oder sozialen Institutionen zusammen. Dabei befassen wir uns täglich mit der "
-                 "Weitergabe von relevantem Tierschutzwissen sowie der Betreuung, Versorgung und Pflege der Tiere in den Projekten. "
-                 "Zusammenarbeiten können wir also, wenn du einen Stellplatz für Gartenvoliere/n oder Kombinationen aus Innen- und "
-                 f"Außenbereichen hast. {mail('Melde dich gern bei uns!', 'Kooperation')}</p>"
-                 f"<p>{a('kooperation/', 'Mehr zur Kooperation')}</p>"),
-        faq_item("Welche Patenschaftsformen gibt es bei euch?",
-                 "<p>Wir unterscheiden dabei zwischen Vogel und Kaninchen. Dann kannst du natürlich entscheiden, ob die Patenschaft "
-                 "dauerhaft oder einmalig eingerichtet werden soll.</p><ul>"
-                 "<li>Namenspatenschaft (einmalig)</li>"
-                 "<li>Futter- und Medizinpatenschaft, etc. (öfter als einmal, hat eine gewisse Dauer, die du entscheidest)</li></ul>"
-                 f"<p>{a('patenschaften/', 'Du möchtest direkt eine Patenschaft übernehmen? Hier geht es los.')}</p>"),
-    ])
-
     body = f"""
 <section class="hero">
   <div class="wrap hero-grid">
@@ -302,7 +264,7 @@ def build_home():
       Not auf, päppeln sie auf und vermitteln sie in ein Für-immer-Zuhause.</p>
       <div class="btn-row">
         {a('adoption/', 'Tier adoptieren', 'btn btn-primary')}
-        {a('geld-spenden/', 'Jetzt spenden', 'btn btn-ghost')}
+        {a('mitmachen/#geld-spenden', 'Jetzt helfen', 'btn btn-ghost')}
       </div>
     </div>
     <div class="hero-art">
@@ -315,8 +277,7 @@ def build_home():
   <div class="wrap">
     <div class="section-head">
       <h2>Tierschutz, so nah wie der eigene Kiez</h2>
-      <p>Wir lieben Tiere und wünschen uns, dass jedes Tier das beste Zuhause hat. Wir wollen aufklären, Wissen weitervermitteln
-      und sind die rettenden Hände der Tiere. Dabei kann jede und jeder einen noch so kleinen Beitrag leisten.</p>
+      <p>Wir nehmen Kleintiere in Not auf, versorgen sie und vermitteln sie in ein artgerechtes Zuhause.</p>
     </div>
     <ul class="tasks">
       <li><h3>Aufnahme</h3><p>Wir reagieren auf Notfälle im Berliner Kiez, sehen uns die Situation vor Ort an und nehmen Tiere auf, bei denen jede Stunde zählt.</p></li>
@@ -341,77 +302,17 @@ def build_home():
   <div class="wrap">
     <div class="section-head">
       <h2>So kannst du helfen</h2>
-      <p>Wir bekommen keine staatliche Förderung. Die Schutzgebühr, die du für ein Tier zahlst, fließt direkt zu den Tieren zurück.
-      Hier siehst du, wie du dich einbringen kannst.</p>
+      <p>Alle Möglichkeiten und die jeweiligen Details findest du gebündelt auf unserer Mitmachen-Seite.</p>
     </div>
     <ul class="ways">
-      <li>{a('ehrenamtlich-helfen/', '<strong>Ehrenamtlich helfen</strong><span>Vor Ort mit anpacken: Reinigung, Fütterung und Futterbeschaffung.</span>')}</li>
-      <li>{a('geld-spenden/', '<strong>Geld spenden</strong><span>Schon 1 € im Monat deckt Futter und lebensnotwendige Arztbesuche mit ab.</span>')}</li>
-      <li>{a('patenschaften/', '<strong>Patenschaft übernehmen</strong><span>Für ein bestimmtes Tier oder eine ganze Tiergemeinschaft, einmalig oder monatlich.</span>')}</li>
-      <li>{a('sachspenden/', '<strong>Sachspenden</strong><span>Handschuhe, Küchenrolle, Küchenschwämme, Händedesinfektion und vieles mehr nehmen wir gern an.</span>')}</li>
-      <li>{a('pflegestelle/', '<strong>Pflegestelle werden</strong><span>Ein Tier vorübergehend bei dir aufnehmen, wir unterstützen dich dabei.</span>')}</li>
-      <li>{a('kooperation/', '<strong>Kooperation</strong><span>Du hast als Einrichtung Platz für eine Voliere? Dann lass uns sprechen.</span>')}</li>
+      <li>{a('mitmachen/#ehrenamt', '<strong>Ehrenamt</strong><span>Vor Ort mit anpacken und Tiere versorgen.</span>')}</li>
+      <li>{a('mitmachen/#geld-spenden', '<strong>Geld spenden</strong><span>Futter, Tierarztbesuche und Kastrationen ermöglichen.</span>')}</li>
+      <li>{a('mitmachen/#patenschaften', '<strong>Patenschaft</strong><span>Ein Tier oder eine Tiergemeinschaft regelmäßig unterstützen.</span>')}</li>
+      <li>{a('mitmachen/#sachspenden', '<strong>Sachspenden</strong><span>Aktuellen Bedarf und Abgabemöglichkeiten ansehen.</span>')}</li>
+      <li>{a('mitmachen/#pflegestelle', '<strong>Pflegestelle</strong><span>Einem Tier vorübergehend ein Zuhause geben.</span>')}</li>
+      <li>{a('kooperation/', '<strong>Kooperation</strong><span>Mit einer Einrichtung einen Platz für Tiere schaffen.</span>')}</li>
     </ul>
-  </div>
-</section>
-
-<section class="section section-green on-dark" id="spenden">
-  <div class="wrap donate-grid">
-    <div>
-      <h2>Wir finanzieren uns ausschließlich aus Spenden</h2>
-      <p>Wir versorgen aktuell etwa 100 Kleintiere wie Kaninchen, Wellensittiche, Nymphensittiche und andere Ziervögel, kümmern uns um medizinische Notfälle und führen Kastrationen durch. Unser großer Traum ist ein Grundstück im Kiez mit Volieren, Außengehegen und einer Quarantänestation.</p>
-      <ul class="checks">
-        <li>Gemeinnütziger Verein, regelmäßig vom Staat geprüft</li>
-        <li>Alle arbeiten ehrenamtlich, es fallen keine Verwaltungskosten an</li>
-        <li>Wir sind jeden Tag im Kiez, in den Pflegestellen und direkt vor Ort</li>
-      </ul>
-      <p>{a('geld-spenden/', 'Mehr dazu, wofür deine Spende gebraucht wird')}</p>
-    </div>
-    {bank_block()}
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap split">
-    <div class="ph tall">{img('kaninchen-baby', 'Kaninchen auf Stroh, für das ein Namenspate gesucht wird', sizes='(min-width:980px) 520px, 100vw')}</div>
-    <div>
-      <h2>Gib einem Tier deinen Wunschnamen</h2>
-      <p>Mit einer Namenspatenschaft suchst du einem Tier deiner Wahl einmalig für 25 € den Namen aus. Wer es dauerhaft machen möchte, wird Futter- oder Medizinpate, schon ab 1 € im Monat.</p>
-      <p>Als Dankeschön für regelmäßige Unterstützung erhältst du eine Urkunde von uns.</p>
-      <div class="btn-row">
-        {a('namenspaten-gesucht-tierschutz-im-kiez/', 'Namenspate werden', 'btn btn-primary')}
-        {a('patenschaften/', 'Alle Patenschaften', 'btn btn-ghost')}
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-mist" id="faq">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Kurzes FAQ</h2>
-      <p>Hier beantworten wir dir die meistgestellten Fragen. Weitere Antworten gibt es über {a('kontakt/', 'Kontakt')}.</p>
-    </div>
-    <div class="faq">{faq}</div>
-  </div>
-</section>
-
-<section class="section section-blush" id="voliere">
-  <div class="wrap split top">
-    <div>
-      <h2>Du hast Platz für eine Voliere?</h2>
-      <p>Wir stellen eine artgerechte Vogelvoliere zur Verfügung. Unsere ehrenamtlichen Helfer kümmern sich um Pflege und Betreuung der Vögel und Kleintiere in den Volieren, die in Not geraten sind. Die Haftung für die Tiere übernehmen wir.</p>
-      {contact_cta('Kooperation anfragen', 'Kooperation')}
-    </div>
-    <div>
-      <h3>Was wir benötigen</h3>
-      <ul class="checks">
-        <li>Platz für die Voliere, im Freien oder in einer Räumlichkeit</li>
-        <li>Zugang zu Leitungswasser für Pflege und Reinigung</li>
-        <li>Stromanschluss, zum Beispiel für Beleuchtung und Reinigungsgeräte</li>
-        <li>Zugang rund um die Uhr zu den Tieren</li>
-      </ul>
-    </div>
+    <p class="btn-row">{a('mitmachen/', 'Alle Möglichkeiten ansehen', 'btn btn-primary')}</p>
   </div>
 </section>
 """
@@ -479,177 +380,114 @@ def build_pages():
                 "Wir vermitteln nach Kriterien, die sich an professionellen Tierheimen orientieren.", body,
                 art=img('wellensittiche', 'Wellensittiche auf einer Stange', sizes='300px', loading='eager', attrs='style="object-position:50% 40%"'))
 
-    # Mitmachen
+    # Alle Unterstützungsangebote stehen zentral auf der Mitmachen-Seite.
     body = f"""
-<div class="prose">
-  <h2>Ein Teil des Ganzen sein</h2>
-  <p>Wir lieben Tiere und wünschen uns, dass jedes Tier das beste Zuhause hat. Mit unserem Tierschutzverein möchten wir in Berlin das Tierwohl schützen. So kümmern wir uns um Notfälle, päppeln diese auf und vermitteln sie bei vollkommener Genesung weiter.</p>
-  <p>Unsere Vision ist es, den Tierschutz so kieznah an jeden heranzubringen wie es geht. Tiere schützen in seiner eigenen Berliner Nachbarschaft? Es gibt so viele Kleintiere, die unsere Unterstützung, unsere Expertise und vor allem Liebe benötigen. Dafür brauchen wir natürlich mehr Raum, um diese zu beherbergen und zu versorgen. Aktuell haben wir öffentliche Institutionen gefragt, ob wir dort Tierschutzarbeit leisten dürfen. Dabei haben wir aktuell einen Kooperationspartner.</p>
-  {img('helfen-voliere', 'Zwei Nymphensittiche auf einem Zweig mit Blättern in der Voliere', sizes='(min-width:980px) 740px, 100vw')}
-  <p>Unser großer Traum ist es, im Berliner Kiez auf einem Grundstück eine große Stellfläche zu haben, auf der wir Volieren und Außengehege haben. Dazu auch eine Quarantänestation, in der verletzte Tiere oder Neuankömmlinge ankommen können.</p>
-  <p>Diese Ziele erreichen wir nur mit deiner Unterstützung und Hilfe. Die Schutzgebühr, die du für einen Wellensittich, Nymphensittich, ein Kaninchen oder anderes Kleintier zahlst, fließt direkt wieder zu den Tieren zurück. Als gemeinnütziger Tierschutzverein bekommen wir keinerlei staatliche Förderung, weshalb wir auf deine Hilfe und Spenden angewiesen sind.</p>
-</div>
-<ul class="ways" style="margin:3rem 0">
-  <li>{a('ehrenamtlich-helfen/', '<strong>Ehrenamtlich helfen</strong><span>Du möchtest live vor Ort mithelfen und dich engagieren? Du kannst dich in unseren Projekten in Berlin-Brandenburg als freiwillige/r Mitarbeiter/in einbringen und einen Blick hinter die Kulissen werfen.</span>')}</li>
-  <li>{a('geld-spenden/', '<strong>Geld spenden</strong><span>Wir finanzieren uns ausschließlich aus Spenden, da wir staatlich nicht gefördert werden. Hilf uns, helfen zu können.</span>')}</li>
-  <li>{a('pflegestelle/', '<strong>Pflegestelle werden</strong><span>Durch Pflegestellen wird es Tieren erheblich erleichtert, adoptiert zu werden und ein endgültiges Zuhause zu finden.</span>')}</li>
-  <li>{a('patenschaften/', '<strong>Patenschaft</strong><span>Einer der ersten und leichtesten Schritte, uns zu unterstützen: eine Patenschaft für ein bestimmtes Tier oder eine ganze Tiergemeinschaft.</span>')}</li>
-  <li>{a('kooperation/', '<strong>Kooperation</strong><span>Du bist eine öffentliche oder soziale Einrichtung? Wir sind offen für Partnerschaften, die eine fruchtbare Symbiose für alle ergeben.</span>')}</li>
-  <li>{a('sachspenden/', '<strong>Sachspenden und Ideen</strong><span>Du hast eine Idee oder eine Fähigkeit, die du bei uns einbringen möchtest? Dann kontaktiere uns.</span>')}</li>
+<p>Wir bekommen keine staatliche Förderung. Ob du Zeit, Geld, Dinge oder ein vorübergehendes Zuhause gibst: Hier findest du alle Wege, Tiere in Berlin zu unterstützen.</p>
+<ul class="ways support-nav">
+  <li>{a('mitmachen/#ehrenamt', '<strong>Ehrenamt</strong><span>Vor Ort mithelfen</span>')}</li>
+  <li>{a('mitmachen/#geld-spenden', '<strong>Geldspenden</strong><span>Futter und medizinische Versorgung ermöglichen</span>')}</li>
+  <li>{a('mitmachen/#sachspenden', '<strong>Sachspenden</strong><span>Aktuellen Bedarf und Abgabe ansehen</span>')}</li>
+  <li>{a('mitmachen/#pflegestelle', '<strong>Pflegestelle</strong><span>Ein Tier vorübergehend aufnehmen</span>')}</li>
+  <li>{a('mitmachen/#patenschaften', '<strong>Patenschaften</strong><span>Ein Tier einmalig oder regelmäßig unterstützen</span>')}</li>
+  <li>{a('kooperation/', '<strong>Kooperation</strong><span>Platz für eine Voliere anbieten</span>')}</li>
 </ul>
-<div class="prose">
-  <h2>So einfach geht helfen</h2>
-  <p>Du möchtest uns unterstützen, indem du Tiere schützt? Ein paar Beispiele:</p>
-  <ul>
-    <li>Du hast Gemüse gekauft, es vergessen und würdest es jetzt wegwerfen? Denk an uns und {mail('melde dich per E-Mail', 'Sachspende / Gemüse')}!</li>
-    <li>Du hast einen Garten und kannst ein paar Äste oder Pflanzen an uns weitergeben?</li>
-    <li>Du magst einen Berliner Tierschutzverein monatlich unterstützen? Spende doch gern x Euro pro Monat. Als Dankeschön erhältst du eine Urkunde von uns!</li>
-  </ul>
-</div>
-<section class="section section-green on-dark" style="margin-top:3rem;border-radius:var(--radius)">
-  <div class="donate-grid" style="padding-inline:clamp(1.2rem,4vw,3rem)">
-    <div><h2>Spende jetzt</h2><p>Per Überweisung oder PayPal. Jeder Betrag hilft.</p></div>
+
+<section class="support-section" id="geld-spenden">
+  <h2>Geld spenden</h2>
+  <div class="donate-grid">
+    <div class="prose">
+      <p>Deine Spende kommt direkt den Tieren zugute. Wir finanzieren damit Futter und Versorgung für rund 100 Kleintiere, Tierarztbesuche bei medizinischen Notfällen, Kastrationen und den Ausbau unserer Unterbringungsmöglichkeiten.</p>
+      <ul class="checks">
+        <li>Wir sind als gemeinnütziger Verein anerkannt und werden regelmäßig geprüft.</li>
+        <li>Alle arbeiten ehrenamtlich; es fallen keine Verwaltungskosten an.</li>
+      </ul>
+      <p>Spenden sind steuerlich absetzbar. Fragen zum Spendennachweis beantwortet dir {mail('unser Team', 'Spendennachweis')}.</p>
+    </div>
     {bank_block()}
   </div>
 </section>
-"""
-    simple_page("mitmachen/", "Mitmachen", "Spenden und helfen bei Tierschutz im Kiez e.V.: Ehrenamt, Geldspende, Pflegestelle, Patenschaft, Kooperation und Sachspenden.",
-                "Werde jetzt aktiv im Tierschutz, in deiner eigenen Berliner Nachbarschaft.", body,
-                art=img('helfen-voliere', 'Nymphensittiche in der Voliere', sizes='300px', loading='eager'))
 
-    # Geld spenden
-    body = f"""
-<div class="prose">
-  <h2>Wir sind abhängig von dir. Warum?</h2>
-  <p>Da wir ein gemeinnütziger Verein sind, sind wir abhängig von Spenden! Wir sehen Nachrichten über Facebookgruppen, lesen auf nebenan.de Hilferufe oder werden angerufen: ein Notfall! Ein Vogel oder ein anderes Kleintier wurde im Berliner Kiez gesichtet, der nicht nach draußen gehört oder komplett hyperventiliert. Wir reagieren sofort und schauen uns die Situation vor Ort an. Da müssen wir immer sehr schnell reagieren, sonst könnte die Chance verpasst werden, das Tier aufzunehmen, oder es könnte zu spät sein.</p>
-  <h2>Unsere Gemeinsamkeit: Tierliebe und Hilfe anbieten</h2>
-  <p>Unsere Vision ist es, den Tierschutz so kieznah an jeden heranzubringen wie es geht. Tiere schützen in seiner eigenen Berliner Nachbarschaft? Es gibt so viele Kleintiere, die unsere Unterstützung, unsere Expertise und vor allem Liebe benötigen. Dafür brauchen wir natürlich mehr Raum, um diese zu beherbergen und zu versorgen. Unser großer Traum ist es, im Berliner Kiez auf einem Grundstück eine große Stellfläche zu haben, auf der wir Volieren und Außengehege haben. Dazu auch eine Quarantänestation, in der verletzte Tiere oder Neuankömmlinge ankommen können.</p>
-  <h2>Wir brauchen finanzielle Hilfe, um</h2>
-  <ul class="checks">
-    <li>unsere ca. 100 Kleintiere wie Kaninchen, Wellensittiche, Nymphensittiche und andere Ziervögel zu versorgen</li>
-    <li>unsere medizinischen Notfälle, unsere sogenannten Sorgenlieblinge, zu versorgen</li>
-    <li>Kastrationen durchzuführen</li>
-    <li>ein Heim für Tiere auf einem Grundstück zu bauen</li>
-  </ul>
-  <p>Wir brauchen deine Hilfe und sind unendlich dankbar, dass wir die Tiere mit deiner Hilfe retten und versorgen können! Deine Unterstützung kommt direkt unseren Tieren zugute. Du leistest damit einen Beitrag, der unverzichtbar ist! Bitte spende jetzt, um Leben zu retten!</p>
-  <h3>Du spendest transparent, seriös und sicher</h3>
-  <ul class="checks">
-    <li>Wir, der Verein Tierschutz im Kiez e.V., sind ein gemeinnütziger deutscher Tierschutzverein und werden regelmäßig vom Staat geprüft.</li>
-    <li>Wir arbeiten alle ehrenamtlich, somit haben wir keine Verwaltungskosten.</li>
-    <li>Wir sind jeden Tag im Berliner Kiez, egal ob in den Pflegestellen oder direkt vor Ort, um uns einen Überblick zu verschaffen und sicherzustellen, dass unsere Hilfe dort ankommt, wo sie am dringendsten benötigt wird.</li>
-  </ul>
-</div>
-<section class="section section-green on-dark" style="margin:3rem 0;border-radius:var(--radius)">
-  <div class="donate-grid" style="padding-inline:clamp(1.2rem,4vw,3rem)">
-    <div><h2>Spende jetzt</h2><p>Per Überweisung oder PayPal. Du kannst auch einen kleinen Betrag regelmäßig spenden, zum Beispiel 1 € im Monat.</p></div>
-    {bank_block()}
-  </div>
-</section>
-<div class="prose">
-  <h2>Spendennachweis</h2>
-  <p>Du hast dich entschieden, uns mit einer Spende zu unterstützen? Wir freuen uns sehr! Unser Verein Tierschutz im Kiez e.V. ist beim Finanzamt als gemeinnützige Organisation anerkannt. Daher sind wir von der Körperschaftsteuer befreit, und Spenden an unseren Verein können von der Steuer abgesetzt werden. Weitere Informationen zum Spendennachweis folgen.</p>
-  <p>Fragen zum Spendennachweis? {mail('Schreib uns eine E-Mail.', 'Spendennachweis')}</p>
-</div>
-"""
-    simple_page("geld-spenden/", "Geld spenden", "Mit deiner Geldspende versorgt Tierschutz im Kiez e.V. rund 100 Kleintiere in Berlin: Futter, Tierarzt, Kastrationen. Per Überweisung, PayPal oder betterplace.",
-                "Deine Spende kommt direkt bei den Tieren an.", body,
-                art=img('kaninchen-gehege', 'Kaninchen auf einer Holzplattform im Außengehege', sizes='300px', loading='eager', attrs='style="object-position:55% 50%"'))
-
-    # Patenschaften
-    body = f"""
-<div class="split top">
+<section class="support-section" id="sachspenden">
+  <h2>Sachspenden</h2>
   <div class="prose">
-    <h2>Welche Patenschaftsformen gibt es?</h2>
-    <p>Eine Patenschaft ist einer der ersten und leichtesten Schritte, uns zu unterstützen: für ein bestimmtes Tier oder gleich eine ganze Tiergemeinschaft, beispielsweise Wellensittiche oder Nymphensittiche. Wir unterscheiden dabei zwischen Vogel und Kaninchen. Du entscheidest, ob die Patenschaft dauerhaft oder einmalig eingerichtet werden soll.</p>
-    <h3>Namenspatenschaft (einmalig)</h3>
-    <p>Du gibst einem Tier deiner Wahl für einmalig 25 € deinen Wunschnamen. {a('namenspaten-gesucht-tierschutz-im-kiez/', 'So funktioniert die Namenspatenschaft')}.</p>
-    <h3>Futter- und Medizinpatenschaft (regelmäßig)</h3>
-    <p>Du beteiligst dich öfter als einmal, mit einer Dauer, die du entscheidest, zum Beispiel mit 1 €, 5 € oder einem anderen Beitrag monatlich. Davon bezahlen wir Futter und lebensnotwendige Arztbesuche. Auch Kastrationspatenschaften sind möglich.</p>
-    <p>Als Dankeschön für regelmäßige Unterstützung erhältst du eine Urkunde von uns.</p>
-    <p class="btn-row"><a class="btn btn-primary" href="@@/kontakt/" data-mail="{MAIL}" data-subject="Patenschaft">Patenschaft anfragen</a> {a('geld-spenden/', 'Direkt spenden', 'btn btn-ghost')}</p>
-  </div>
-  <div class="ph tall">{img('kaninchen-baby', 'Junges Kaninchen auf Stroh', sizes='(min-width:980px) 480px, 100vw')}</div>
-</div>
-"""
-    simple_page("patenschaften/", "Patenschaften im Tierschutzverein", "Patenschaft bei Tierschutz im Kiez e.V.: Namenspatenschaft für 25 Euro einmalig oder Futter- und Medizinpatenschaft ab 1 Euro im Monat.",
-                "Unterstütze ein Tier oder eine ganze Tiergemeinschaft, einmalig oder regelmäßig.", body, crumb_parent=("Helfen & Spenden", "mitmachen/"))
-
-    # Namenspaten
-    body = f"""
-<div class="split top">
-  <div>
-    <ol class="steps">
-      <li>Gehe auf ein Tier deiner Wahl.</li>
-      <li>Lies dir das Formular gut durch und fülle es nach bestem Wissen und Gewissen aus.</li>
-      <li>Überweise die 25 € noch nicht, da es sein kann, dass sich eine andere Person schon auf dieses Tier mit einem Namen gemeldet hat.</li>
-      <li>Im Anschluss melden wir uns direkt bei dir zurück, um dir die Bestätigung zu geben.</li>
-      <li>Wir freuen uns natürlich, wenn du nicht nur einmaliger Namenspate wirst, sondern unsere Tiere dauerhaft unterstützt!</li>
-    </ol>
-    <p style="margin-top:1.5rem">Wir danken dir ganz herzlich für deine Unterstützung! Ohne dich würde das alles nicht funktionieren.</p>
-    <p class="btn-row"><a class="btn btn-primary" href="@@/kontakt/" data-mail="{MAIL}" data-subject="Namenspatenschaft: Mein Wunschname">Wunschnamen anfragen</a> {a('patenschaften/', 'Alle Patenschaften', 'btn btn-ghost')}</p>
-  </div>
-  <div class="ph tall">{img('kaninchen-baby', 'Kaninchen, für das ein Namenspate gesucht wird', sizes='(min-width:980px) 480px, 100vw')}</div>
-</div>
-"""
-    simple_page("namenspaten-gesucht-tierschutz-im-kiez/", "Namenspaten gesucht", "Werde Namenspate: Gib einem Tier von Tierschutz im Kiez e.V. für einmalig 25 Euro deinen Wunschnamen.",
-                "Wir suchen noch nach deinem Wunschnamen. Hier steht, wie es geht.", body, crumb_parent=("Patenschaften", "patenschaften/"))
-
-    # Ehrenamt
-    body = f"""
-<div class="split top">
-  <div class="prose">
-    <h2>Mit anpacken, wo es gebraucht wird</h2>
-    <p>Hinter den ganzen tollen Fotos steckt viel Arbeit: die Versorgung von Wellensittichen, Nymphensittichen, vielen anderen Ziervögeln und Kaninchen. Du möchtest mit Tieren zu tun haben, bist zuverlässig und kannst bei Nachfrage auch flexibel helfen? Am besten wohnst du in Berlin 10315/10317 oder im Umkreis. Dann suchen wir dich für:</p>
-    <ul><li>Reinigung</li><li>Fütterung</li><li>Futterbeschaffung</li></ul>
-    <p>Im Allgemeinen fällt außerdem die Betreuung vor Ort an, die Versorgung sowie Instandhaltung durch Reinigung und Desinfektion. Natürlich müssen wir auch mit den Tieren zum Tierarzt. Darüber sprechen wir individuell mit dir.</p>
-    <p>Du wohnst nicht in Berlin und möchtest helfen? {a('patenschaften/', 'Übernimm eine Patenschaft')}!</p>
-    <h3>So meldest du dich</h3>
-    <p>Um bei uns mitzuhelfen, melde dich am besten per E-Mail.</p>
-    <p class="btn-row"><a class="btn btn-primary" href="@@/kontakt/" data-mail="{MAIL}" data-subject="Ehrenamtlich helfen">E-Mail schreiben</a></p>
-  </div>
-  <div class="ph wide">{img('helfen-voliere', 'Nymphensittiche in der Voliere zwischen frischen Zweigen', sizes='(min-width:980px) 540px, 100vw')}</div>
-</div>
-"""
-    simple_page("ehrenamtlich-helfen/", "Ehrenamtlich helfen", "Ehrenamtlich im Tierschutz in Berlin-Lichtenberg helfen: Reinigung, Fütterung und Futterbeschaffung für Vögel und Kaninchen.",
-                "Du möchtest live vor Ort mithelfen und dich engagieren? Nichts lieber als das!", body, crumb_parent=("Helfen & Spenden", "mitmachen/"))
-
-    # Sachspenden
-    body = f"""
-<div class="split top">
-  <div class="prose">
-    <h2>Das brauchen wir</h2>
-    <p>Das Projekt finanziert sich ausschließlich durch Spenden. Für die tägliche Versorgung der Tiere brauchen wir neben Futter auch Reinigungsmittel, Waschmittel und Hygienematerial. Außerdem brauchen wir immer wieder verschiedenste Äste für die Vogelvoliere, etwa Haselnuss oder Apfelbaum, und Gemüse oder Kräuter für unsere Tiere.</p>
-    <h3>In Berlin vorbeibringen</h3>
-    <p>In unser Spendenkörbchen in der Rummelsburger Str. 61, 10315 Berlin kannst du Gemüse, Kräuter und anderes Futter sowie Äste abgeben. Das verwenden wir direkt für die Futtergabe oder basteln daraus neues Spielzeug.</p>
-    <p>Du hast Gemüse gekauft, es vergessen und würdest es jetzt wegwerfen? Dann denk an uns und {mail('melde dich per E-Mail', 'Sachspende / Gemüse')}.</p>
-    <h3>Von weiter weg helfen</h3>
-    <p>Auf unseren Amazon-Wunschlisten steht immer der aktuell größte Bedarf. Einiges gibt es leider nicht über Amazon zu bestellen. Dann hilft auch eine Spende für Arztrechnungen.</p>
+    <p>Für die tägliche Versorgung brauchen wir Futter, Gemüse und Kräuter, Äste (zum Beispiel Haselnuss oder Apfelbaum) sowie Reinigungs-, Wasch- und Hygienematerial. Auch Handschuhe, Küchenrolle, Küchenschwämme und Händedesinfektion nehmen wir gern an.</p>
+    <h3>Wunschlisten und weitere Hilfe</h3>
     <ul>
-      <li>{a(WISH_RABBITS, 'Amazon-Wunschliste: Kaninchen-Träume erfüllen')}</li>
-      <li>{a(WISH_BIRDS, 'Amazon-Wunschliste: Wellensittich- und Nymphensittich-Träume')}</li>
-      <li>{a(BETTERPLACE_PROJ, 'Arztrechnungen und mehr begleichen (betterplace.org)')}</li>
+      <li>{a(WISH_RABBITS, 'Amazon-Wunschliste für Kaninchen')}</li>
+      <li>{a(WISH_BIRDS, 'Amazon-Wunschliste für Vögel')}</li>
+      <li>{a(BETTERPLACE_PROJ, 'Arztrechnungen und mehr über betterplace.org unterstützen')}</li>
     </ul>
   </div>
-  <div class="ph tall">{img('nymphensittich-stamm', 'Nymphensittich auf einem Stamm', sizes='(min-width:980px) 480px, 100vw')}</div>
-</div>
-"""
-    simple_page("sachspenden/", "Sachspenden", "Sachspenden für Tierschutz im Kiez e.V.: Futter, Äste, Gemüse, Kräuter, Reinigungsmittel. Abgabe in Berlin-Lichtenberg oder per Amazon-Wunschliste.",
-                "Handschuhe, Küchenrolle, Küchenschwämme, Händedesinfektion und vieles mehr nehmen wir gern an.", body, crumb_parent=("Helfen & Spenden", "mitmachen/"))
+</section>
 
-    # Pflegestelle
-    body = f"""
-<div class="split top">
+<section class="support-section" id="ehrenamt">
+  <h2>Ehrenamtlich helfen</h2>
   <div class="prose">
-    <h2>Warum Pflegestellen so wichtig sind</h2>
-    <p>Durch Pflegestellen wird es Tieren erheblich erleichtert, adoptiert zu werden und ein endgültiges Zuhause zu finden. Aktuell haben wir einige private Pflegestellen, die Tiere beherbergen.</p>
-    <p>Falls du dir vorstellen kannst, temporär ein Tier bei dir aufzunehmen und dabei von uns unterstützt zu werden, dann kannst du uns gerne kontaktieren.</p>
-    <p class="btn-row"><a class="btn btn-primary" href="@@/kontakt/" data-mail="{MAIL}" data-subject="Pflegestelle werden">Pflegestelle anfragen</a></p>
+    <p>Wir suchen zuverlässige und flexible Unterstützung für unsere Wellensittiche, Nymphensittiche, andere Ziervögel und Kaninchen. Besonders gut passt es, wenn du in Berlin 10315/10317 oder in der Nähe wohnst.</p>
+    <p>Zu den Aufgaben gehören Fütterung, Futterbeschaffung, Betreuung vor Ort, Reinigung und Desinfektion sowie gelegentliche Tierarztbesuche. Was davon passt, besprechen wir individuell.</p>
+    <p>Du wohnst nicht in Berlin? Eine Patenschaft ist eine Möglichkeit, aus der Ferne zu helfen.</p>
+    {contact_cta('Ehrenamt anfragen', 'Ehrenamtlich helfen')}
   </div>
-  <div class="ph wide">{img('kaninchen-paar', 'Zwei Kaninchen auf einer Decke', sizes='(min-width:980px) 540px, 100vw')}</div>
+</section>
+
+<section class="support-section" id="pflegestelle">
+  <h2>Pflegestelle werden</h2>
+  <div class="prose">
+    <p>Eine Pflegestelle gibt einem Tier Zeit, anzukommen, bis sein endgültiges Zuhause gefunden ist. Du nimmst ein Tier vorübergehend bei dir auf; wir unterstützen dich dabei. So wird die spätere Vermittlung erleichtert.</p>
+    {contact_cta('Pflegestelle anfragen', 'Pflegestelle werden')}
+  </div>
+</section>
+
+<section class="support-section" id="patenschaften">
+  <h2>Patenschaften</h2>
+  <div class="prose">
+    <p>Du kannst eine Patenschaft für ein bestimmtes Tier oder eine ganze Tiergemeinschaft übernehmen. Wir unterscheiden zwischen Vogel- und Kaninchenpatenschaften.</p>
+    <h3 id="namenspatenschaft">Namenspatenschaft</h3>
+    <p>Für einmalig 25 € gibst du einem Tier deiner Wahl einen Wunschnamen. Bitte warte mit der Überweisung, bis wir die Namenspatenschaft bestätigt haben.</p>
+    <ol class="steps">
+      <li>Wähle ein Tier und fülle die Anfrage mit deinem Wunschnamen aus.</li>
+      <li>Wir prüfen, ob der Name noch verfügbar ist, und bestätigen deine Anfrage.</li>
+      <li>Nach der Bestätigung überweist du die 25 €.</li>
+    </ol>
+    <h3>Futter-, Medizin- und Kastrationspatenschaften</h3>
+    <p>Mit einem regelmäßigen Beitrag deiner Wahl – zum Beispiel ab 1 € im Monat – unterstützt du Futter, notwendige Tierarztbesuche und Kastrationen. Als Dankeschön für regelmäßige Unterstützung erhältst du eine Urkunde.</p>
+    <p class="btn-row">
+      <a class="btn btn-primary" href="@@/kontakt/" data-mail="{MAIL}" data-subject="Patenschaft">Patenschaft anfragen</a>
+      <a class="btn btn-ghost" href="@@/kontakt/" data-mail="{MAIL}" data-subject="Namenspatenschaft: Mein Wunschname">Wunschnamen anfragen</a>
+    </p>
+  </div>
+</section>
+"""
+    simple_page("mitmachen/", "Mitmachen", "Alle Möglichkeiten, Tierschutz im Kiez e.V. zu unterstützen: Geld- und Sachspenden, Ehrenamt, Pflegestelle und Patenschaften.",
+                "Finde den Weg, der zu dir passt – alle Informationen gebündelt an einem Ort.", body)
+
+    def support_alias(slug, title, anchor, description, lead):
+        body = f"""
+<div class="prose">
+  <p>Die Informationen zu {title.lower()} findest du jetzt zentral auf unserer Mitmachen-Seite.</p>
+  <p class="btn-row">{a(f'mitmachen/#{anchor}', 'Zu den Informationen', 'btn btn-primary')}</p>
 </div>
 """
-    simple_page("pflegestelle/", "Pflegestelle werden", "Pflegestelle für Vögel und Kaninchen werden: Tierschutz im Kiez e.V. in Berlin unterstützt dich bei der vorübergehenden Aufnahme.",
-                "Gib einem Tier Zeit, anzukommen, bis sein Für-immer-Zuhause gefunden ist.", body, crumb_parent=("Helfen & Spenden", "mitmachen/"))
+        simple_page(slug, title, description, lead, body, crumb_parent=("Mitmachen", "mitmachen/"))
+
+    support_alias("geld-spenden/", "Geld spenden", "geld-spenden",
+                  "Informationen zu Geldspenden für Tierschutz im Kiez e.V.",
+                  "Deine Spende unterstützt die Versorgung unserer Tiere.")
+    support_alias("sachspenden/", "Sachspenden", "sachspenden",
+                  "Informationen zu Sachspenden für Tierschutz im Kiez e.V.",
+                  "Hier findest du unseren aktuellen Bedarf und die Abgabemöglichkeiten.")
+    support_alias("ehrenamtlich-helfen/", "Ehrenamtlich helfen", "ehrenamt",
+                  "Informationen zum Ehrenamt bei Tierschutz im Kiez e.V.",
+                  "Hilf vor Ort bei der Versorgung unserer Tiere.")
+    support_alias("pflegestelle/", "Pflegestelle werden", "pflegestelle",
+                  "Informationen zu Pflegestellen bei Tierschutz im Kiez e.V.",
+                  "Gib einem Tier Zeit, anzukommen.")
+    support_alias("patenschaften/", "Patenschaften im Tierschutzverein", "patenschaften",
+                  "Informationen zu Patenschaften bei Tierschutz im Kiez e.V.",
+                  "Unterstütze ein Tier oder eine Tiergemeinschaft.")
+    support_alias("namenspaten-gesucht-tierschutz-im-kiez/", "Namenspaten gesucht", "namenspatenschaft",
+                  "Informationen zu Namenspatenschaften bei Tierschutz im Kiez e.V.",
+                  "Gib einem Tier deinen Wunschnamen.")
 
     # Kooperation
     body = f"""
@@ -683,20 +521,8 @@ def build_pages():
 <div class="split top">
   <div class="prose">
     <h2>Das ist unser Ziel</h2>
-    <p>Wir haben uns darauf fokussiert, Tierschutzprojekte im öffentlichen Raum umzusetzen. Zu einem unserer Standorte zählt beispielsweise eine Kindertagesstätte. Dort haben wir mehrere Volieren aufstellen dürfen und konnten unsere aufgenommenen Tiere unterbringen. Uns ist es wichtig, dass wir noch mehr Stellplätze für Gartenvoliere/n oder Kombinationen aus Innen- und Außenbereichen erlangen. Zudem haben wir aktuell einige private Pflegestellen, die auch Tiere beherbergen.</p>
-    <h3>Wichtig dabei ist, dass wir</h3>
-    <ul class="checks">
-      <li>Zugang zu Leitungswasser für die Pflege und Reinigung</li>
-      <li>einen Stromanschluss, zum Beispiel für die Beleuchtung und Reinigungsgeräte</li>
-      <li>24/7 Zugang zu den Tieren haben</li>
-    </ul>
-    <h3>Was wir dabei bieten</h3>
-    <ul class="checks">
-      <li>eine artgerechte Vogelvoliere</li>
-      <li>Pflege und Betreuung in den Volieren für Tiere, die in Not geraten sind</li>
-      <li>fleißige Helfer</li>
-      <li>die Übernahme der Haftung für die Tiere</li>
-    </ul>
+    <p>Wir setzen Tierschutzprojekte im öffentlichen Raum um und möchten Wissen über artgerechte Tierhaltung direkt im Kiez vermitteln. In einer Kindertagesstätte konnten wir bereits mehrere Volieren für aufgenommene Tiere einrichten.</p>
+    <p>Mehr über unsere Zusammenarbeit mit Einrichtungen erfährst du auf der Seite Kooperation.</p>
     <p class="btn-row">{a('kooperation/', 'Zur Kooperation', 'btn btn-primary')} {a('satzung/', 'Satzung & Beitragsordnung', 'btn btn-ghost')}</p>
   </div>
   <div class="ph tall">{img('kaninchen-baby', 'Kaninchen auf Stroh, für das ein Namenspate gesucht wird', sizes='(min-width:980px) 480px, 100vw')}</div>
@@ -722,7 +548,7 @@ def build_pages():
 <div class="split top">
   <div class="prose">
     <h2>Nimm Kontakt zu uns auf</h2>
-    <p>Du hast eine Frage an uns, interessierst dich für ein Tier von uns oder möchtest gern Teil unseres Teams werden? Gern kannst du uns auch schreiben, wenn du etwas wie Handschuhe, Küchenrolle, Küchenschwämme, Händedesinfektion und vieles mehr spenden möchtest.</p>
+    <p>Du hast eine Frage an uns, interessierst dich für ein Tier oder möchtest gern Teil unseres Teams werden? Wir freuen uns auf deine Nachricht.</p>
     <p>Du kannst uns unter der angegebenen E-Mail-Adresse erreichen. Wir freuen uns auf deine Nachricht :)</p>
     <h3>Informationen</h3>
     <p><strong>E-Mail</strong><br>{mail(show=False)}</p>
