@@ -462,6 +462,25 @@ def build_pages():
                 "Finde den Weg, der zu dir passt – alle Informationen gebündelt an einem Ort.", body)
 
     def support_alias(slug, title, anchor, description, lead):
+        if slug == "geld-spenden/":
+            target = "mitmachen/#geld-spenden"
+            html = f"""<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{SITE}</title>
+<meta http-equiv="refresh" content="0; url=@@/{target}">
+<link rel="canonical" href="@@/{target}">
+</head>
+<body>
+<p>Weiter zu <a href="@@/{target}">Geld spenden auf der Mitmachen-Seite</a>.</p>
+</body>
+</html>
+"""
+            write(slug, html)
+            return
+
         body = f"""
 <div class="prose">
   <p>Die Informationen zu {title.lower()} findest du jetzt zentral auf unserer Mitmachen-Seite.</p>
