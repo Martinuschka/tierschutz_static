@@ -128,6 +128,10 @@ li{margin-bottom:.35em}
 .ways strong{display:block;font:700 1.35rem/1.2 var(--font-display);margin-bottom:.25rem;color:var(--green)}
 .ways a:hover strong{text-decoration:underline;text-underline-offset:.2em}
 .ways span{color:var(--ink-soft);display:block;max-width:44ch}
+.support-nav{margin:1.5rem 0 2rem}
+.support-section{border-top:2px solid var(--line);margin-top:2rem;padding-top:2rem;scroll-margin-top:100px}
+.support-nav+.support-section{margin-top:0}
+.support-section h2{margin-bottom:1rem}
 
 /* Spendenblock */
 .donate-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
