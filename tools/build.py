@@ -4,7 +4,7 @@
 Aufruf:  python3 tools/build.py            (aus dem Repo-Root)
 Benötigt: Python 3, beautifulsoup4 (nur für die Übernahme von Impressum/Datenschutz)
 
-Die Texte von Impressum, Datenschutz und News stammen aus dem WordPress-Export
+Die Texte von Impressum und Datenschutz stammen aus dem WordPress-Export
 (tools/content/*.html). Alle anderen Seiten sind hier im Code gepflegt.
 """
 import json
@@ -31,8 +31,6 @@ WISH_BIRDS = "https://amzn.eu/hfiVle2"
 WISH_RABBITS = "https://amzn.eu/g3YDkxz"
 INSTAGRAM = "https://www.instagram.com/tierschutzimkiez/"
 FACEBOOK = "https://www.facebook.com/tierschutzimkiez/"
-PHONE_MARIA = ("+49 176 30496489", "+4917630496489")
-WHATSAPP = ("0171 6189447", "491716189447")
 ORIG = "https://tierschutz-im-kiez.de/wp-content/uploads/"
 
 IMG = json.load(open(os.path.join(HERE, "imgmeta.json")))
@@ -54,7 +52,6 @@ NAV = [
     ("Über uns", None, [
         ("Über uns", "ueber-uns/"),
         ("Satzung & Beitragsordnung", "satzung/"),
-        ("Wichtige Informationen", "wichtige-informationen/"),
     ]),
     ("Kontakt", "kontakt/", None),
 ]
@@ -185,9 +182,6 @@ def layout(slug, title, desc, body, og_img="logo-512.png", head_class=""):
         <h2>Kontakt</h2>
         <ul>
           <li>{mail(show=False)}</li>
-          <li>Ehrenamt: <a href="tel:{PHONE_MARIA[1]}">{PHONE_MARIA[0]}</a></li>
-          <li>WhatsApp: <a href="https://wa.me/{WHATSAPP[1]}" rel="noopener" target="_blank">{WHATSAPP[0]}</a></li>
-          <li><a href="{PAYPAL}" rel="noopener" target="_blank">Per PayPal spenden</a></li>
         </ul>
       </div>
     </div>
@@ -252,9 +246,10 @@ def bank_block():
     <dt>BIC</dt><dd>{BIC} <button class="copy-btn" type="button" data-copy="{BIC}">Kopieren</button></dd>
   </dl>
   <div class="btn-row" style="margin-top:0">
-    {a(PAYPAL, "Per PayPal spenden", "btn btn-butter")}
+    <span class="paypal-with-fee">{a(PAYPAL, "Per PayPal spenden", "btn btn-butter")} <span class="fee-note">(mit Gebühr)</span></span>
     {a(BETTERPLACE, "Über betterplace.org", "btn btn-ghost")}
   </div>
+  <p class="paypal-alt">Oder ohne Gebühr als Freunde direkt an die PayPal Adresse tierschutz.im.kiez@gmail.com</p>
 </div>"""
 
 
@@ -272,10 +267,10 @@ def build_home():
                  "Hygienematerial. Welche Dinge in den Projekten besonders gebraucht werden, haben wir für dich in der "
                  f"{a(WISH_BIRDS, 'Amazon-Wunschliste')} zusammengefasst. Herzlichen Dank für deine Hilfe!</p>"),
         faq_item("Kann ich aktiv mithelfen und wenn ja, was fällt an?",
-                 f"<p>Um bei uns mitzuhelfen, meldest du dich bei Maria unter der Telefonnummer "
-                 f"<a href=\"tel:{PHONE_MARIA[1]}\">{PHONE_MARIA[0]}</a> (WhatsApp möglich). Im Allgemeinen fällt beispielsweise "
-                 "die Betreuung vor Ort, die Versorgung sowie Instandhaltung durch Reinigung und Desinfektion an. Natürlich müssen "
-                 "wir auch mit den Tieren zum Tierarzt, sodass auch Tierarztbesuche anstehen. Darüber können wir uns individuell mit dir unterhalten.</p>"),
+                 f"<p>Um bei uns mitzuhelfen, meldest du dich am besten per E-Mail: {mail('Schreib uns', 'Ehrenamtlich helfen')}. "
+                 "Im Allgemeinen fällt beispielsweise die Betreuung vor Ort, die Versorgung sowie Instandhaltung durch Reinigung "
+                 "und Desinfektion an. Natürlich müssen wir auch mit den Tieren zum Tierarzt, sodass auch Tierarztbesuche anstehen. "
+                 "Darüber können wir uns individuell mit dir unterhalten.</p>"),
         faq_item("Kann ich mit kleinen Spenden wie 1 € helfen?",
                  "<p>Klar! Du kannst 1 € pro Monat, aber auch 5 € oder einen anderen Betrag spenden. Unseren Tieren kommt das zugute, "
                  "denn wir können davon die Kosten der Grundversorgung wie Futter und lebensnotwendige Arztbesuche stemmen.</p>"
@@ -283,7 +278,7 @@ def build_home():
         faq_item("Wie kann ich unterstützen außer durch Spenden?",
                  "<p>Wir brauchen beispielsweise immer wieder verschiedenste Äste für die Vogelvoliere, aber auch Gemüse und/oder "
                  "Kräuter können wir unseren Tieren geben. Wenn du etwas übrig hast, dann sag uns gern Bescheid. Wir und unsere Tiere "
-                 f"freuen uns riesig über deine Nachricht! <a href=\"https://wa.me/{WHATSAPP[1]}\" rel=\"noopener\" target=\"_blank\">{WHATSAPP[0]}</a> (WhatsApp möglich)</p>"),
+                 f"freuen uns riesig über deine Nachricht! {mail('Schreib uns', 'Sachspende / Äste / Gemüse')}</p>"),
         faq_item("Kann man mit euch zusammenarbeiten?",
                  "<p>Wir arbeiten mit öffentlichen und/oder sozialen Institutionen zusammen. Dabei befassen wir uns täglich mit der "
                  "Weitergabe von relevantem Tierschutzwissen sowie der Betreuung, Versorgung und Pflege der Tiere in den Projekten. "
@@ -353,7 +348,7 @@ def build_home():
       <li>{a('ehrenamtlich-helfen/', '<strong>Ehrenamtlich helfen</strong><span>Vor Ort mit anpacken: Reinigung, Fütterung und Futterbeschaffung.</span>')}</li>
       <li>{a('geld-spenden/', '<strong>Geld spenden</strong><span>Schon 1 € im Monat deckt Futter und lebensnotwendige Arztbesuche mit ab.</span>')}</li>
       <li>{a('patenschaften/', '<strong>Patenschaft übernehmen</strong><span>Für ein bestimmtes Tier oder eine ganze Tiergemeinschaft, einmalig oder monatlich.</span>')}</li>
-      <li>{a('sachspenden/', '<strong>Sachspenden</strong><span>Äste, Gemüse, Kräuter, Futter und Reinigungsmittel nehmen wir gern an.</span>')}</li>
+      <li>{a('sachspenden/', '<strong>Sachspenden</strong><span>Handschuhe, Küchenrolle, Küchenschwämme, Händedesinfektion und vieles mehr nehmen wir gern an.</span>')}</li>
       <li>{a('pflegestelle/', '<strong>Pflegestelle werden</strong><span>Ein Tier vorübergehend bei dir aufnehmen, wir unterstützen dich dabei.</span>')}</li>
       <li>{a('kooperation/', '<strong>Kooperation</strong><span>Du hast als Einrichtung Platz für eine Voliere? Dann lass uns sprechen.</span>')}</li>
     </ul>
@@ -395,7 +390,7 @@ def build_home():
   <div class="wrap">
     <div class="section-head">
       <h2>Kurzes FAQ</h2>
-      <p>Hier beantworten wir dir die meistgestellten Fragen. Weitere Antworten gibt es über {a('kontakt/', 'Kontakt')} und {a('wichtige-informationen/', 'Wichtige Informationen')}.</p>
+      <p>Hier beantworten wir dir die meistgestellten Fragen. Weitere Antworten gibt es über {a('kontakt/', 'Kontakt')}.</p>
     </div>
     <div class="faq">{faq}</div>
   </div>
@@ -419,21 +414,6 @@ def build_home():
     </div>
   </div>
 </section>
-
-<section class="section" id="news">
-  <div class="wrap">
-    <div class="section-head"><h2>Neuigkeiten</h2></div>
-    <article class="news-item">
-      <div class="ph wide"><a href="@@/fundvogel-futterbeschaffung-ehrenamtler-und-heizungen-fuer-unsere-voegel/" tabindex="-1" aria-hidden="true">{img('news', 'Nymphensittich in der Voliere neben frischem Grün', sizes='(min-width:980px) 340px, 100vw')}</a></div>
-      <div>
-        <h3>{a('fundvogel-futterbeschaffung-ehrenamtler-und-heizungen-fuer-unsere-voegel/', 'Fundvogel, Futterbeschaffung, Ehrenamtler und Heizungen für unsere Vögel')}</h3>
-        <p class="meta">7. August 2022</p>
-        <p>Neuigkeiten von Tierschutz im Kiez e.V.: unsere neue Website, Glückskinder, die ein Zuhause gefunden haben, und wie du aktiv im Tierschutz helfen kannst.</p>
-        <p>{a('fundvogel-futterbeschaffung-ehrenamtler-und-heizungen-fuer-unsere-voegel/', 'Beitrag lesen')}</p>
-      </div>
-    </article>
-  </div>
-</section>
 """
     write("", layout("", "", "Tierschutzverein in Berlin-Lichtenberg: Wir nehmen Vögel, Kaninchen und andere Kleintiere in Not auf, pflegen sie und vermitteln sie in ein liebevolles Zuhause.", body))
 
@@ -441,8 +421,8 @@ def build_home():
 # ---------------------------------------------------------------- Unterseiten
 def build_pages():
     # Adoption
-    w_href, w_local = pdf_href("2026/12/Stand-12.26-Wellis.pdf", "Stand-12.26-Wellis.pdf")
-    n_href, n_local = pdf_href("2026/01/Stand-122025-Nymphen.pdf", "Stand-122025-Nymphen.pdf")
+    w_href, w_local = pdf_href("2026/12/Stand-12.26-Wellis.pdf", "Wellis.pdf")
+    n_href, n_local = pdf_href("2026/01/Stand-122025-Nymphen.pdf", "Nymphen.pdf")
     body = f"""
 <div class="split top">
   <div class="prose">
@@ -521,7 +501,7 @@ def build_pages():
   <h2>So einfach geht helfen</h2>
   <p>Du möchtest uns unterstützen, indem du Tiere schützt? Ein paar Beispiele:</p>
   <ul>
-    <li>Du hast Gemüse gekauft, es vergessen und würdest es jetzt wegwerfen? Denk an uns und melde dich per WhatsApp oder Anruf!</li>
+    <li>Du hast Gemüse gekauft, es vergessen und würdest es jetzt wegwerfen? Denk an uns und {mail('melde dich per E-Mail', 'Sachspende / Gemüse')}!</li>
     <li>Du hast einen Garten und kannst ein paar Äste oder Pflanzen an uns weitergeben?</li>
     <li>Du magst einen Berliner Tierschutzverein monatlich unterstützen? Spende doch gern x Euro pro Monat. Als Dankeschön erhältst du eine Urkunde von uns!</li>
   </ul>
@@ -624,8 +604,8 @@ def build_pages():
     <p>Im Allgemeinen fällt außerdem die Betreuung vor Ort an, die Versorgung sowie Instandhaltung durch Reinigung und Desinfektion. Natürlich müssen wir auch mit den Tieren zum Tierarzt. Darüber sprechen wir individuell mit dir.</p>
     <p>Du wohnst nicht in Berlin und möchtest helfen? {a('patenschaften/', 'Übernimm eine Patenschaft')}!</p>
     <h3>So meldest du dich</h3>
-    <p>Um bei uns mitzuhelfen, melde dich bei Maria unter <a href="tel:{PHONE_MARIA[1]}">{PHONE_MARIA[0]}</a> (WhatsApp möglich) oder per E-Mail.</p>
-    <p class="btn-row"><a class="btn btn-primary" href="tel:{PHONE_MARIA[1]}">Maria anrufen</a><a class="btn btn-ghost" href="@@/kontakt/" data-mail="{MAIL}" data-subject="Ehrenamtlich helfen">E-Mail schreiben</a></p>
+    <p>Um bei uns mitzuhelfen, melde dich am besten per E-Mail.</p>
+    <p class="btn-row"><a class="btn btn-primary" href="@@/kontakt/" data-mail="{MAIL}" data-subject="Ehrenamtlich helfen">E-Mail schreiben</a></p>
   </div>
   <div class="ph wide">{img('helfen-voliere', 'Nymphensittiche in der Voliere zwischen frischen Zweigen', sizes='(min-width:980px) 540px, 100vw')}</div>
 </div>
@@ -641,7 +621,7 @@ def build_pages():
     <p>Das Projekt finanziert sich ausschließlich durch Spenden. Für die tägliche Versorgung der Tiere brauchen wir neben Futter auch Reinigungsmittel, Waschmittel und Hygienematerial. Außerdem brauchen wir immer wieder verschiedenste Äste für die Vogelvoliere, etwa Haselnuss oder Apfelbaum, und Gemüse oder Kräuter für unsere Tiere.</p>
     <h3>In Berlin vorbeibringen</h3>
     <p>In unser Spendenkörbchen in der Rummelsburger Str. 61, 10315 Berlin kannst du Gemüse, Kräuter und anderes Futter sowie Äste abgeben. Das verwenden wir direkt für die Futtergabe oder basteln daraus neues Spielzeug.</p>
-    <p>Du hast Gemüse gekauft, es vergessen und würdest es jetzt wegwerfen? Dann denk an uns und melde dich per WhatsApp oder Anruf: <a href="https://wa.me/{WHATSAPP[1]}" rel="noopener" target="_blank">{WHATSAPP[0]}</a>.</p>
+    <p>Du hast Gemüse gekauft, es vergessen und würdest es jetzt wegwerfen? Dann denk an uns und {mail('melde dich per E-Mail', 'Sachspende / Gemüse')}.</p>
     <h3>Von weiter weg helfen</h3>
     <p>Auf unseren Amazon-Wunschlisten steht immer der aktuell größte Bedarf. Einiges gibt es leider nicht über Amazon zu bestellen. Dann hilft auch eine Spende für Arztrechnungen.</p>
     <ul>
@@ -654,7 +634,7 @@ def build_pages():
 </div>
 """
     simple_page("sachspenden/", "Sachspenden", "Sachspenden für Tierschutz im Kiez e.V.: Futter, Äste, Gemüse, Kräuter, Reinigungsmittel. Abgabe in Berlin-Lichtenberg oder per Amazon-Wunschliste.",
-                "Futter, Äste, Gemüse und vieles mehr nehmen wir gern an.", body, crumb_parent=("Helfen & Spenden", "mitmachen/"))
+                "Handschuhe, Küchenrolle, Küchenschwämme, Händedesinfektion und vieles mehr nehmen wir gern an.", body, crumb_parent=("Helfen & Spenden", "mitmachen/"))
 
     # Pflegestelle
     body = f"""
@@ -737,28 +717,16 @@ def build_pages():
     simple_page("satzung/", "Vereinssatzung & Beitragsordnung", "Vereinssatzung und Beitragsordnung von Tierschutz im Kiez e.V. als PDF.",
                 "Die Grundlagen unseres Vereins zum Nachlesen.", body, crumb_parent=("Über uns", "ueber-uns/"))
 
-    # Wichtige Informationen
-    body = f"""
-<div class="note">
-  <p>Wir bereiten die Informationen für euch auf, sodass hier bald mehr Inhalt steht!</p>
-</div>
-<p style="margin-top:2rem">Bis dahin: {a('adoption/', 'Adoption')}, {a('vermittlungsablauf/', 'Vermittlungsablauf mit Haltungshinweisen')} und das {a('', 'Kurze FAQ auf der Startseite')} beantworten die häufigsten Fragen. Für alles andere {mail('schreib uns einfach.', 'Frage an Tierschutz im Kiez')}</p>
-"""
-    simple_page("wichtige-informationen/", "Wichtige Informationen", "Wichtige Informationen und FAQ von Tierschutz im Kiez e.V.: Inhalte werden gerade aufbereitet.",
-                "Hier sammeln wir Antworten rund um Haltung, Adoption und Unterstützung.", body, crumb_parent=("Über uns", "ueber-uns/"))
-
     # Kontakt
     body = f"""
 <div class="split top">
   <div class="prose">
     <h2>Nimm Kontakt zu uns auf</h2>
-    <p>Du hast eine Frage an uns, interessierst dich für ein Tier von uns oder möchtest gern Teil unseres Teams werden? Gern kannst du uns auch schreiben, wenn du etwas wie Zweige, Futter und vieles mehr spenden möchtest.</p>
+    <p>Du hast eine Frage an uns, interessierst dich für ein Tier von uns oder möchtest gern Teil unseres Teams werden? Gern kannst du uns auch schreiben, wenn du etwas wie Handschuhe, Küchenrolle, Küchenschwämme, Händedesinfektion und vieles mehr spenden möchtest.</p>
     <p>Du kannst uns unter der angegebenen E-Mail-Adresse erreichen. Wir freuen uns auf deine Nachricht :)</p>
     <h3>Informationen</h3>
     <p><strong>E-Mail</strong><br>{mail(show=False)}</p>
-    <p><strong>Ehrenamt und Mithelfen</strong><br>Maria: <a href="tel:{PHONE_MARIA[1]}">{PHONE_MARIA[0]}</a> (WhatsApp möglich)</p>
-    <p><strong>WhatsApp für Sachspenden und Tiere</strong><br><a href="https://wa.me/{WHATSAPP[1]}" rel="noopener" target="_blank">{WHATSAPP[0]}</a></p>
-    <p><strong>Spendenkörbchen</strong><br>Rummelsburger Str. 61, 10315 Berlin</p>
+    <p><strong>Sachspenden</strong><br>Wir nehmen gerne Sachspenden an. Bitte kontaktiere uns vorab per E-Mail.</p>
     <p><strong>Vereinssitz</strong><br>Tierschutz im Kiez e.V., Marie-Curie-Allee 85, c/o Polina Anske, 10315 Berlin</p>
     <p class="btn-row"><a class="btn btn-primary" href="@@/kontakt/" data-mail="{MAIL}" data-subject="Anfrage an Tierschutz im Kiez">E-Mail schreiben</a></p>
   </div>
@@ -770,13 +738,12 @@ def build_pages():
   </div>
 </div>
 """
-    simple_page("kontakt/", "Kontakt", "Kontakt zu Tierschutz im Kiez e.V. in Berlin-Lichtenberg: E-Mail, Telefon, WhatsApp und Spendenkörbchen.",
+    simple_page("kontakt/", "Kontakt", "Kontakt zu Tierschutz im Kiez e.V. in Berlin-Lichtenberg: E-Mail und Sachspenden.",
                 "Fragen, ein Tier im Blick oder Lust mitzumachen? Schreib uns.", body)
 
 
 # ---------------------------------------------------------------- Inhalte aus WordPress
 SLUG_MAP = {
-    "fundvogel-futterbeschaffung-ehrenamtler-und-heizungen-fuer-unsere-voegel": "fundvogel-futterbeschaffung-ehrenamtler-und-heizungen-fuer-unsere-voegel/",
     "namenspaten-gesucht-tierschutz-im-kiez": "namenspaten-gesucht-tierschutz-im-kiez/",
     "kontakt": "kontakt/", "mitmachen": "mitmachen/", "adoption": "adoption/",
     "impressum": "impressum/", "datenschutzerklaerung": "datenschutzerklaerung/",
@@ -816,39 +783,6 @@ def build_content_pages():
     simple_page("datenschutzerklaerung/", "Datenschutzerklärung", "Datenschutzerklärung von Tierschutz im Kiez e.V.",
                 "Informationen zum Umgang mit personenbezogenen Daten.", body)
 
-    # News-Beitrag
-    known = {  # Dateiname im WordPress-Upload -> lokaler Bildname
-        "neuigkeiten-berliner-tierschutz-im-kiez-.jpg": "news",
-        "adoptierte-meerschweinchen-in-berlin-tierschutz-im-kiez-in-berlin.jpg": "meerschweinchen",
-        "kaninchen-adoptieren-tierschutz-im-kiez-berliner-tierschutzverein.jpg": "kaninchen-paar",
-        "tierschutz-im-kiez-vogel-sitzt-auf-ast-beim-fressen-scaled.jpg": "sittich-ast",
-        "fundtier-kanarienvogel-in-berlin-12627-tierschutz-im-kiez-berlin.jpg": "kanarienvogel",
-        "fundtier-halsbandsittich-in-berlin-10317-tierschutz-im-kiez-berlin.jpg": "halsbandsittich",
-    }
-    missing = []
-
-    def img_map(src, alt):
-        fn = os.path.basename(src.split("?")[0])
-        if fn in known and fn != "neuigkeiten-berliner-tierschutz-im-kiez-.jpg":
-            return img(known[fn], alt, sizes="(min-width:980px) 740px, 100vw")
-        if fn.endswith(".jpg") or fn.endswith(".png"):
-            if fn != "neuigkeiten-berliner-tierschutz-im-kiez-.jpg":
-                missing.append(fn)
-        return None
-
-    html = clean_html(load_content("fundvogel.html"), link_map=link_map, img_map=img_map,
-                      skip_text=("Neuigkeiten von Tierschutz im Kiez e.V.", "Gallerie", "Dein Tierschutz im Kiez"),
-                      stop_at="Vergangene News", min_heading=2)
-    body = f'<div class="prose">{html}<p class="btn-row"><a class="btn btn-primary" href="@@/kontakt/" data-mail="{MAIL}">Schreib uns</a>{a("", "Zur Startseite", "btn btn-ghost")}</p></div>'
-    html_page = page_head("Neuigkeiten von Tierschutz im Kiez e.V.", "7. August 2022",
-                          img('news', 'Nymphensittich in der Voliere', sizes='300px', loading='eager'),
-                          a("", "Start") + " / Neuigkeiten")
-    html_page += f'\n<section class="section"><div class="wrap">\n{body}\n</div></section>'
-    slug = "fundvogel-futterbeschaffung-ehrenamtler-und-heizungen-fuer-unsere-voegel/"
-    write(slug, layout(slug.strip("/"), "Fundvogel, Futterbeschaffung, Ehrenamtler und Heizungen für unsere Vögel",
-                       "Neuigkeiten von Tierschutz im Kiez e.V.: neue Website, Glückskinder, Ehrenamt, Sachspenden und Fundvögel.", html_page))
-    return missing
-
 
 def build_404():
     body = f"""<section class="section"><div class="wrap prose">
@@ -871,8 +805,6 @@ def build_404():
 if __name__ == "__main__":
     build_home()
     build_pages()
-    missing = build_content_pages()
+    build_content_pages()
     build_404()
     print(f"{len(written)} Seiten geschrieben")
-    if missing:
-        print("Bilder im News-Beitrag ohne Datei im Export (weggelassen):", sorted(set(missing)))

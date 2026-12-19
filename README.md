@@ -39,24 +39,11 @@ Dann <http://localhost:8000> öffnen.
 
 ## Noch zu erledigen (nicht im WordPress-Export enthalten)
 
-Diese PDFs waren im Export nicht dabei. Bis sie in `assets/pdf/` liegen, verlinken die
-Seiten auf die Originaldateien unter tierschutz-im-kiez.de:
-
-- `Stand-12.26-Wellis.pdf` (Steckbriefe Wellensittiche, Seite Adoption)
-- `Stand-122025-Nymphen.pdf` (Steckbriefe Nymphensittiche, Seite Adoption)
-- `Tierschutz_Adoption.pdf`, `Wellensittich_Flyer.pdf`, `Nymphensittich_Flyer.pdf` (Seite Vermittlungsablauf)
-
-Danach `python3 tools/build.py` ausführen, die Links zeigen dann auf die lokalen Dateien.
-
-Außerdem:
-
 - Die **Datenschutzerklärung** ist unverändert aus WordPress übernommen. Sie nennt noch
   Cookie-Banner, Matomo, Kommentarfunktion, Google Drive und Kontaktformular. Diese
   Dienste gibt es auf der statischen Seite nicht mehr. Der Text sollte angepasst werden.
 - Fünf Seiten waren im WordPress-Export leer (Patenschaften, Sachspenden, Ehrenamtlich helfen,
   Pflegestelle, Kooperation). Ihre Texte wurden aus den vorhandenen Inhalten der Seiten
-  „Mitmachen“, FAQ und News zusammengestellt.
-- Ein Foto aus dem News-Beitrag (`tierschutz-im-kiez-kaninchen-adoptieren-00005-02.jpg`)
-  fehlte im Export und wurde weggelassen.
-- Das Kontaktformular und die Kommentarfunktion gibt es nicht mehr. Kontakt läuft über
-  E-Mail, Telefon und WhatsApp.
+  „Mitmachen“ und FAQ zusammengestellt.
+- Das Kontaktformular und die Kommentarfunktion gibt es nicht mehr. Kontakt läuft über E-Mail.
+- News-Beiträge gibt es auf der statischen Seite nicht mehr.
