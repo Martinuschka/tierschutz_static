@@ -135,13 +135,15 @@ li{margin-bottom:.35em}
 
 /* Spendenblock */
 .donate-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
-.bank{background:var(--green-deep);border-radius:var(--radius);padding:1.6rem 1.8rem}
+.bank{background:var(--green-deep);border-radius:var(--radius);padding:1.6rem 1.8rem;color:#fff}
 .bank dl{margin:0 0 1.2rem}
-.bank dt{font-size:.9rem;color:#bcd6c8;margin-top:.9rem}
+.bank dt{font-size:.9rem;color:#fff;margin-top:.9rem}
 .bank dd{margin:.1rem 0 0;font:700 1.2rem/1.3 var(--font-display);letter-spacing:.02em;overflow-wrap:anywhere}
+.bank .btn-ghost{border-color:#fff;color:#fff}
+.bank .btn-ghost:hover{background:#fff;color:var(--green-deep)}
 .paypal-with-fee{display:inline-flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-.bank .fee-note{color:#bcd6c8;font-size:.95rem}
-.bank .paypal-alt{margin:1rem 0 0;font-size:.95rem;color:#bcd6c8;line-height:1.45;overflow-wrap:anywhere}
+.bank .fee-note{color:#fff;font-size:.95rem}
+.bank .paypal-alt{margin:1rem 0 0;font-size:.95rem;color:#fff;line-height:1.45;overflow-wrap:anywhere}
 .copy-btn{font:600 .9rem var(--font-body);background:transparent;color:#fff;border:2px solid #7fb396;border-radius:999px;padding:.4rem .9rem;cursor:pointer;margin-left:.6rem}
 .copy-btn:hover{background:#fff;color:var(--green-deep)}
 .checks{list-style:none;padding:0;max-width:none}
