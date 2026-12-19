@@ -550,17 +550,18 @@ def build_pages():
   <div class="prose">
     <h2>Nimm Kontakt zu uns auf</h2>
     <p>Du hast eine Frage an uns, interessierst dich für ein Tier oder möchtest gern Teil unseres Teams werden? Wir freuen uns auf deine Nachricht.</p>
-    <p>Du erreichst uns unter der angegebenen E-Mail-Adresse.</p>
+    <p>Du kannst uns unter der angegebenen E-Mail-Adresse erreichen. Wir freuen uns auf deine Nachricht :)</p>
     <h3>Informationen</h3>
     <p><strong>E-Mail</strong><br>{mail(show=False)}</p>
-    <p><strong>Sachspenden</strong><br>Bedarf und Abgabemöglichkeiten findest du auf der Mitmachen-Seite.</p>
+    <p><strong>Sachspenden</strong><br>Wir nehmen gerne Sachspenden an. Bitte kontaktiere uns vorab per E-Mail.</p>
     <p><strong>Vereinssitz</strong><br>Tierschutz im Kiez e.V., Marie-Curie-Allee 85, c/o Polina Anske, 10315 Berlin</p>
     <p class="btn-row"><a class="btn btn-primary" href="@@/kontakt/" data-mail="{MAIL}" data-subject="Anfrage an Tierschutz im Kiez">E-Mail schreiben</a></p>
   </div>
   <div>
     <div class="ph wide">{img('kaninchen-gehege', 'Kaninchen auf einer Holzplattform im Gehege', sizes='(min-width:980px) 540px, 100vw')}</div>
     <h2 style="margin-top:2rem">Du willst uns unterstützen?</h2>
-    <p>{a('mitmachen/', 'Alle Möglichkeiten gebündelt auf Mitmachen')}</p>
+    <p>{a(BETTERPLACE_PROJ, 'Spenden über betterplace.org')}<br>{a(PAYPAL, 'Spenden per PayPal')}<br>{a(WISH_BIRDS, 'Amazon-Wunschliste für Vögel')}<br>{a(WISH_RABBITS, 'Amazon-Wunschliste für Kaninchen')}</p>
+    <p>Mehr Möglichkeiten findest du unter {a('mitmachen/', 'Mitmachen')}.</p>
   </div>
 </div>
 """
