@@ -90,6 +90,7 @@ def pdf_href(rel_path, local_name):
 
 
 def nav_html(slug):
+    slug = slug.strip("/")
     items = []
     for label, href, sub in NAV:
         if sub is None:
