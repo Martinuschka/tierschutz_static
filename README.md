@@ -26,6 +26,15 @@ python3 -m pip install beautifulsoup4   # einmalig
 python3 tools/build.py
 ```
 
+oder mit virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 tools/build.py
+```
+
 Für GitHub Pages ohne eigene Domain (Adresse `…github.io/tierschutz_static/`) wird die
 404-Seite mit dem Unterpfad gebaut: `SITE_BASE=/tierschutz_static/ python3 tools/build.py`.
 
@@ -36,14 +45,3 @@ python3 -m http.server 8000
 ```
 
 Dann <http://localhost:8000> öffnen.
-
-## Noch zu erledigen (nicht im WordPress-Export enthalten)
-
-- Die **Datenschutzerklärung** ist unverändert aus WordPress übernommen. Sie nennt noch
-  Cookie-Banner, Matomo, Kommentarfunktion, Google Drive und Kontaktformular. Diese
-  Dienste gibt es auf der statischen Seite nicht mehr. Der Text sollte angepasst werden.
-- Fünf Seiten waren im WordPress-Export leer (Patenschaften, Sachspenden, Ehrenamtlich helfen,
-  Pflegestelle, Kooperation). Ihre Texte wurden aus den vorhandenen Inhalten der Seiten
-  „Mitmachen“ und FAQ zusammengestellt.
-- Das Kontaktformular und die Kommentarfunktion gibt es nicht mehr. Kontakt läuft über E-Mail.
-- News-Beiträge gibt es auf der statischen Seite nicht mehr.
