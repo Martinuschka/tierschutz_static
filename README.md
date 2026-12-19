@@ -45,3 +45,11 @@ python3 -m http.server 8000
 ```
 
 Dann <http://localhost:8000> öffnen.
+
+## Dateien auf Webserver hinterlegen
+
+Alles außer:
+- tools/
+- .gitignore
+- README.md
+- requirements.txt
